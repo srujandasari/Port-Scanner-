@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Port Scanner Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <h1>Port Scanner Pro</h1>
+            </div>
+            <p class="subtitle">Advanced Network Analysis Tool</p>
+        </header>
+
+        <main>
+            <div class="card control-panel">
+                <div class="input-group">
+                    <label for="target">Target Host</label>
+                    <input type="text" id="target" placeholder="e.g., 192.168.1.1 or example.com" value="127.0.0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="scan-type">Scan Type</label>
+                    <select id="scan-type">
+                        <option value="quick">Quick Scan (Common Ports)</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+
+                <div class="input-row custom-range" id="custom-range-inputs" style="display: none;">
+                    <div class="input-group">
+                        <label for="start-port">Start Port</label>
+                        <input type="number" id="start-port" placeholder="1" min="1" max="65535">
+                    </div>
+                    <div class="input-group">
+                        <label for="end-port">End Port</label>
+                        <input type="number" id="end-port" placeholder="1000" min="1" max="65535">
+                    </div>
+                </div>
+
+                <button id="start-btn" class="primary-btn">
+                    <span class="btn-text">Start Scan</span>
+                    <span class="loader" style="display: none;"></span>
+                </button>
+            </div>
+
+            <div class="results-section">
+                <div class="results-header">
+                    <h2>Scan Results <span id="duration-badge" class="badge"></span></h2>
+                    <div class="actions">
+                        <span id="status-text">Ready</span>
+                        <button id="export-btn" class="secondary-btn" disabled>Export CSV</button>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <div class="table-container">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>Port</th>
+                                <th>Status</th>
+                                <th>Service</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Results will be inserted here -->
+                        </tbody>
+                    </table>
+                    <div id="empty-state" class="empty-state">
+                        <p>Enter a target and start scanning to see results.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="disclaimer">
+                <strong>⚠️ SECURITY NOTICE:</strong> This tool is for educational purposes and authorized network testing only. 
+                Unauthorized scanning of networks you do not own is illegal.
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
